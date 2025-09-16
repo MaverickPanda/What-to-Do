@@ -18,11 +18,11 @@ def get_activities(user, user_activities):
     count = 0
     while count <5:
         if count == 0:
-            activity = input(f"\n{user}, pick an activity\n")
+            activity = input(f"\n{user}, pick an activity\n").strip().lower()
         elif count < 4:
-            activity = input("Pick another\n").strip()
+            activity = input("Pick another\n").strip().lower()
         else:
-            activity = input("Pick one more\n").strip()
+            activity = input("Pick one more\n").strip().lower()
 
         rating = input(f"{user}, rate {activity} 1-5 "
                        "(1 = worst; 5 = best)\n").strip()
@@ -61,5 +61,5 @@ compare()
 clear()
 
 print("Looks good!\nHere's some activities to try:\n")
-for activity in mutual_activities:
+for activity in set(mutual_activities):
     print(activity)

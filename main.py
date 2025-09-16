@@ -24,14 +24,16 @@ def get_activities(user, user_activities):
         else:
             activity = input("Pick one more\n").strip()
 
-        rating = input(f"{user}, rate {activity} 1-5 (1 = worst; 5 = best)\n").strip()
+        rating = input(f"{user}, rate {activity} 1-5 "
+                       "(1 = worst; 5 = best)\n").strip()
         user_activities[activity] = rating
         count += 1
 
 def compare():
     for activity in user_1_activities.keys():
         user_1_rating = activity
-        user_2_rating = input(f"{user_2}, rate {activity} 1-5 (1 = worst; 5 = best)\n").strip()
+        user_2_rating = input(f"{user_2}, rate {activity} 1-5 "
+                              "(1 = worst; 5 = best)\n").strip()
         if int(user_1_rating) + int(user_2_rating) >= 8:
             mutual_activities[activity] = user_1_rating + user_2_rating
         else:
@@ -39,7 +41,8 @@ def compare():
     
     for activity in user_2_activities.keys():
         user_2_rating = activity
-        user_1_rating = input(f"{user_1}, rate {activity} 1-5 (1 = worst; 5 = best)\n").strip()
+        user_1_rating = input(f"{user_1}, rate {activity} 1-5 "
+                              "(1 = worst; 5 = best)\n").strip()
         if int(user_1_rating) + int(user_2_rating) >= 8:
             mutual_activities[activity] = user_1_rating + user_2_rating
         else:
